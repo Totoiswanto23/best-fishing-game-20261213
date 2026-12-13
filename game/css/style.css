@@ -1,0 +1,46 @@
+/* Dawn at Kestrel Cove — page shell. The game itself is one canvas;
+   this file only centres it on a deep-water backdrop and scales it
+   to the window while keeping the 16:9 frame the art is drawn for. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #0b2233;
+  background: radial-gradient(120% 90% at 50% 0%, #17445e 0%, #0b2233 55%, #05141f 100%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#cove {
+  width: min(1280px, 100vw, 177.78vh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 220, 160, 0.18);
+  cursor: crosshair;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#cove:focus-visible {
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(255, 205, 110, 0.8);
+}
+
+#fallback {
+  display: none;
+  color: #ffe9c4;
+  text-align: center;
+}
